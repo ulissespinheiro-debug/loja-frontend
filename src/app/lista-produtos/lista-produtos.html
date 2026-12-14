@@ -1,0 +1,21 @@
+<h2>Produtos</h2>
+
+@if (erro()) {
+  <p class="erro">{{ erro() }}</p>
+}
+
+<div class="grade">
+  @for (produto of produtos(); track produto.id) {
+    <!-- Ao clicar, vai para a rota /produtos/:id (componente de detalhes) -->
+    <a class="card" [routerLink]="['/produtos', produto.id]">
+      <img [src]="produto.foto" [alt]="produto.nome" />
+      <h3>{{ produto.nome }}</h3>
+      <p class="marca">{{ produto.marca }}</p>
+      <p class="preco">{{ produto.preco | currency: 'BRL' }}</p>
+    </a>
+  } @empty {
+    @if (!erro()) {
+      <p>Carregando...</p>
+    }
+  }
+</div>

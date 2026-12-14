@@ -1,0 +1,4 @@
+header { background: #1e3a8a; color: white; padding: 12px 24px; }
+header a { color: white; text-decoration: none; }
+header h1 { margin: 0; font-size: 1.5rem; }
+main { max-width: 1000px; margin: 24px auto; padding: 0 16px; }

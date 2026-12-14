@@ -1,0 +1,21 @@
+<a routerLink="/produtos">&larr; Voltar para a lista</a>
+
+@if (erro()) {
+  <p class="erro">{{ erro() }}</p>
+}
+
+@if (produto(); as p) {
+  <div class="detalhe">
+    <img [src]="p.foto" [alt]="p.nome" />
+    <div>
+      <h2>{{ p.nome }}</h2>
+      <p><strong>Marca:</strong> {{ p.marca }}</p>
+      <p>{{ p.descricao }}</p>
+      <p class="preco">{{ p.preco | currency: 'BRL' }}</p>
+      <p><strong>Em estoque:</strong> {{ p.quantidade }} unidades</p>
+      <p class="codigo">Código: {{ p.id }}</p>
+    </div>
+  </div>
+} @else if (!erro()) {
+  <p>Carregando...</p>
+}
